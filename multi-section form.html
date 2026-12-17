@@ -1,0 +1,537 @@
+<!--
+	Contact Form 7 form template
+	Paste this entire file into the CF7 Form tab. Add the CSS and JavaScript
+	blocks to the locations described below if your WordPress setup strips them.
+-->
+
+<style>
+	.cdd-fellows-form {
+		--cdd-navy: #12304a;
+		--cdd-teal: #087f8c;
+		--cdd-ink: #24313a;
+		--cdd-muted: #63717b;
+		--cdd-line: #d9e2e6;
+		--cdd-pale: #f3f8f8;
+		max-width: 880px;
+		margin: 0 auto;
+		color: var(--cdd-ink);
+	}
+
+	.cdd-fellows-form .cdd-section,
+	.cdd-fellows-form .cdd-summary {
+		display: none;
+		padding: 8px 0 28px;
+	}
+
+	.cdd-fellows-form .cdd-section.is-active,
+	.cdd-fellows-form .cdd-summary.is-active {
+		display: block;
+		animation: cdd-fade-in 180ms ease-out;
+	}
+
+	.cdd-fellows-form h2 {
+		margin: 0 0 28px;
+		color: var(--cdd-navy);
+		font-size: clamp(1.45rem, 3vw, 2rem);
+		line-height: 1.2;
+		text-align: center;
+	}
+
+	.cdd-fellows-form h3 {
+		margin: 26px 0 12px;
+		color: var(--cdd-navy);
+		font-size: 1.05rem;
+	}
+
+	.cdd-fellows-form label,
+	.cdd-fellows-form .cdd-question-label {
+		display: block;
+		margin: 0 0 8px;
+		font-weight: 600;
+	}
+
+	.cdd-fellows-form .cdd-required {
+		margin-left: 3px;
+		color: #b42318;
+		font-weight: 700;
+	}
+
+	.cdd-fellows-form .cdd-error {
+		margin: 8px 0 0;
+		color: #b42318;
+		font-size: .92rem;
+	}
+
+	.cdd-fellows-form .cdd-invalid {
+		border-color: #b42318 !important;
+	}
+
+	.cdd-fellows-form .cdd-choice-list.cdd-invalid {
+		border: 1px solid #b42318;
+		border-radius: 3px;
+		padding: 10px;
+	}
+
+	.cdd-fellows-form .cdd-field {
+		margin: 0 0 20px;
+	}
+
+	.cdd-fellows-form input[type="text"],
+	.cdd-fellows-form input[type="email"],
+	.cdd-fellows-form input[type="tel"],
+	.cdd-fellows-form input[type="file"],
+	.cdd-fellows-form textarea,
+	.cdd-fellows-form select {
+		box-sizing: border-box;
+		width: 100%;
+		border: 1px solid #b9c9cf;
+		border-radius: 3px;
+		background: #fff;
+		color: var(--cdd-ink);
+		font: inherit;
+		padding: 12px 13px;
+	}
+
+	.cdd-fellows-form textarea {
+		min-height: 125px;
+		resize: vertical;
+	}
+
+	.cdd-fellows-form input:focus,
+	.cdd-fellows-form textarea:focus,
+	.cdd-fellows-form select:focus {
+		border-color: var(--cdd-teal);
+		outline: 2px solid rgba(8, 127, 140, .16);
+		outline-offset: 1px;
+	}
+
+	.cdd-fellows-form .cdd-choice-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 72px;
+		row-gap: 14px;
+		margin: 0 0 22px;
+	}
+
+	.cdd-fellows-form .cdd-policy-list {
+		grid-template-rows: repeat(6, auto);
+		grid-auto-flow: column;
+	}
+
+	.cdd-fellows-form .cdd-policy-list label:last-child {
+		grid-column: 1 / -1;
+		justify-self: center;
+	}
+
+	.cdd-fellows-form .cdd-choice-list label,
+	.cdd-fellows-form .cdd-acceptance label {
+		display: grid;
+		grid-template-columns: 20px minmax(0, 1fr);
+		align-items: start;
+		gap: 9px;
+		margin: 0;
+		font-weight: 400;
+	}
+
+	.cdd-fellows-form .cdd-choice-list input,
+	.cdd-fellows-form .cdd-acceptance input {
+		grid-column: 1;
+		grid-row: 1;
+		justify-self: center;
+		margin: 3px 0 0;
+		accent-color: var(--cdd-teal);
+	}
+
+	.cdd-fellows-form .cdd-choice-list label > span,
+	.cdd-fellows-form .cdd-acceptance label > span {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	.cdd-fellows-form .cdd-choice-list label:nth-child(odd) {
+		justify-self: start;
+	}
+
+	.cdd-fellows-form .cdd-choice-list label:nth-child(even) {
+		justify-self: center;
+	}
+
+	.cdd-fellows-form .cdd-conditional-field {
+		display: none;
+	}
+
+	.cdd-fellows-form .cdd-conditional-field.is-visible {
+		display: block;
+	}
+
+	.cdd-fellows-form .cdd-help,
+	.cdd-fellows-form .cdd-file-note {
+		margin: -10px 0 18px;
+		color: var(--cdd-muted);
+		font-size: .92rem;
+	}
+
+	.cdd-fellows-form .cdd-nav {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		margin-top: 8px;
+		border-top: 1px solid var(--cdd-line);
+		padding-top: 22px;
+	}
+
+	.cdd-fellows-form .cdd-button {
+		min-width: 118px;
+		border: 0;
+		border-radius: 3px;
+		padding: 12px 20px;
+		background: var(--cdd-teal);
+		color: #fff;
+		cursor: pointer;
+		font: inherit;
+		font-weight: 700;
+	}
+
+	.cdd-fellows-form .cdd-button:hover,
+	.cdd-fellows-form .cdd-button:focus-visible {
+		background: #066b76;
+	}
+
+	.cdd-fellows-form .cdd-button--back,
+	.cdd-fellows-form .cdd-button--edit {
+		background: #e8f0f1;
+		color: var(--cdd-navy);
+	}
+
+	.cdd-fellows-form .cdd-button--back:hover,
+	.cdd-fellows-form .cdd-button--back:focus-visible,
+	.cdd-fellows-form .cdd-button--edit:hover,
+	.cdd-fellows-form .cdd-button--edit:focus-visible {
+		background: #d7e6e8;
+	}
+
+	.cdd-fellows-form .cdd-summary-list {
+		margin: 0;
+		border-top: 1px solid var(--cdd-line);
+	}
+
+	.cdd-fellows-form .cdd-summary-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 16px;
+		border-bottom: 1px solid var(--cdd-line);
+		padding: 14px 0;
+	}
+
+	.cdd-fellows-form .cdd-summary-label {
+		display: block;
+		margin-bottom: 3px;
+		color: var(--cdd-muted);
+		font-size: .86rem;
+	}
+
+	.cdd-fellows-form .cdd-summary-value {
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+
+	.cdd-fellows-form .cdd-review-note {
+		margin: -14px 0 24px;
+		color: var(--cdd-muted);
+		text-align: center;
+	}
+
+	.cdd-fellows-form .cdd-acceptance {
+		margin: 28px 0;
+		padding: 15px;
+		background: var(--cdd-pale);
+	}
+
+	.cdd-fellows-form .cdd-confirmation {
+		display: none;
+		border-top: 3px solid var(--cdd-teal);
+		padding: 26px 0;
+		text-align: center;
+	}
+
+	.cdd-fellows-form .cdd-confirmation.is-visible {
+		display: block;
+	}
+
+	.cdd-fellows-form .cdd-confirmation h2 {
+		margin-bottom: 10px;
+	}
+
+	@keyframes cdd-fade-in {
+		from { opacity: 0; transform: translateY(5px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+
+	@media (max-width: 520px) {
+		.cdd-fellows-form .cdd-choice-list {
+			column-gap: 20px;
+		}
+
+		.cdd-fellows-form .cdd-choice-list label:nth-child(even) {
+			justify-self: start;
+		}
+
+		.cdd-fellows-form .cdd-nav { flex-direction: column-reverse; }
+		.cdd-fellows-form .cdd-button { width: 100%; }
+		.cdd-fellows-form .cdd-summary-row { grid-template-columns: 1fr; gap: 8px; }
+	}
+</style>
+
+<div class="cdd-fellows-form" data-cdd-form>
+	<div class="cdd-section is-active" data-cdd-section="1">
+		<h2>Personal Information</h2>
+		<div class="cdd-field"><label for="cdd-full-name">Full Name<span class="cdd-required" aria-hidden="true">*</span></label>[text* full-name id:cdd-full-name]</div>
+		<div class="cdd-field"><label for="cdd-email-address">Email Address<span class="cdd-required" aria-hidden="true">*</span></label>[email* email-address id:cdd-email-address]</div>
+		<div class="cdd-field"><label for="cdd-phone-number">Phone Number<span class="cdd-required" aria-hidden="true">*</span></label>[tel* phone-number id:cdd-phone-number]</div>
+		<div class="cdd-field"><label for="cdd-country">Country of Residence<span class="cdd-required" aria-hidden="true">*</span></label>[text* country-of-residence id:cdd-country]</div>
+		<div class="cdd-field"><label for="cdd-city">City<span class="cdd-required" aria-hidden="true">*</span></label>[text* city id:cdd-city]</div>
+		<div class="cdd-field"><label for="cdd-institution">Current Institution / Organisation<span class="cdd-required" aria-hidden="true">*</span></label>[text* institution-organisation id:cdd-institution]</div>
+		<div class="cdd-field"><label for="cdd-position">Current Position / Title<span class="cdd-required" aria-hidden="true">*</span></label>[text* current-position id:cdd-position]</div>
+		<div class="cdd-nav"><span></span><button type="button" class="cdd-button" data-cdd-next>Next</button></div>
+	</div>
+
+	<div class="cdd-section" data-cdd-section="2">
+		<h2>Professional Profile</h2>
+		<div class="cdd-field"><span class="cdd-question-label">Which best describes you?<span class="cdd-required" aria-hidden="true">*</span></span><div class="cdd-choice-list">[radio professional-description use_label_element "Scholar" "Researcher" "Consultant" "Practitioner" "Academic" "Other"]</div></div>
+		<div class="cdd-field cdd-conditional-field" data-cdd-other-field="professional-description-other"><label for="cdd-professional-other">Please specify if you selected Other<span class="cdd-required cdd-other-required" aria-hidden="true">*</span></label>[text professional-description-other id:cdd-professional-other]</div>
+		<div class="cdd-field"><span class="cdd-question-label">Are you currently based in:<span class="cdd-required" aria-hidden="true">*</span></span><div class="cdd-choice-list">[radio current-base use_label_element "Ghana" "Diaspora"]</div></div>
+		<div class="cdd-field"><span class="cdd-question-label">Policy Area(s) of Interest<span class="cdd-required" aria-hidden="true">*</span></span><div class="cdd-choice-list cdd-policy-list">[checkbox* policy-areas use_label_element "Education" "Health Care Financing" "Urban/Municipal Governance" "Public Financial Management" "Corporate Governance" "Natural Resource / Extractive Sector Governance" "Gender" "Energy Policy" "Public Law and Ethics" "Youth Policy" "Private Sector Development" "Technology" "Other"]</div></div>
+		<div class="cdd-field cdd-conditional-field" data-cdd-other-field="policy-areas-other"><label for="cdd-policy-other">Please specify other policy area(s)<span class="cdd-required cdd-other-required" aria-hidden="true">*</span></label>[text policy-areas-other id:cdd-policy-other]</div>
+		<div class="cdd-field"><label for="cdd-expertise">Area(s) of Expertise / Specialty<span class="cdd-required" aria-hidden="true">*</span></label>[textarea* expertise-specialty id:cdd-expertise]</div>
+		<div class="cdd-nav"><button type="button" class="cdd-button cdd-button--back" data-cdd-back>Previous</button><button type="button" class="cdd-button" data-cdd-next>Next</button></div>
+	</div>
+
+	<div class="cdd-section" data-cdd-section="3">
+		<h2>Collaboration</h2>
+		<div class="cdd-field"><label for="cdd-interest">Why are you interested in becoming a CDD-Ghana Fellow?<span class="cdd-required" aria-hidden="true">*</span></label>[textarea* fellowship-interest id:cdd-interest]</div>
+		<div class="cdd-field"><label for="cdd-alignment">How does your expertise align with CDD-Ghana's policy, research or programme focus?<span class="cdd-required" aria-hidden="true">*</span></label>[textarea* expertise-alignment id:cdd-alignment]</div>
+		<div class="cdd-field"><label for="cdd-contribution">Briefly describe how you hope to contribute to CDD-Ghana's work.<span class="cdd-required" aria-hidden="true">*</span></label>[textarea* contribution id:cdd-contribution]</div>
+		<div class="cdd-nav"><button type="button" class="cdd-button cdd-button--back" data-cdd-back>Previous</button><button type="button" class="cdd-button" data-cdd-next>Next</button></div>
+	</div>
+
+	<div class="cdd-section" data-cdd-section="4">
+		<h2>Supporting Documents</h2>
+		<div class="cdd-field"><label for="cdd-cv">Upload your Curriculum Vitae (CV)<span class="cdd-required" aria-hidden="true">*</span></label>[file* curriculum-vitae id:cdd-cv filetypes:pdf|doc|docx limit:10mb]</div>
+		<p class="cdd-file-note">Accepted formats: PDF, DOC, DOCX. Maximum file size: 10 MB.</p>
+		<div class="cdd-nav"><button type="button" class="cdd-button cdd-button--back" data-cdd-back>Previous</button><button type="button" class="cdd-button" data-cdd-next>Review Application</button></div>
+	</div>
+
+	<div class="cdd-summary" data-cdd-summary>
+		<h2>Review Your Application</h2>
+		<p class="cdd-review-note">Check your information below. Select Edit beside any section to make changes.</p>
+		<div class="cdd-summary-list" data-cdd-summary-list></div>
+		<div class="cdd-nav"><button type="button" class="cdd-button cdd-button--back" data-cdd-back>Previous</button><button type="button" class="cdd-button" data-cdd-next>Continue</button></div>
+	</div>
+
+	<div class="cdd-section" data-cdd-section="5">
+		<h2>Declaration</h2>
+		<div class="cdd-acceptance">[acceptance declaration] I certify that the information provided in this application is accurate. [/acceptance]</div>
+		<div class="cdd-nav"><button type="button" class="cdd-button cdd-button--back" data-cdd-back>Previous</button>[submit "Submit Application"]</div>
+	</div>
+
+	<div class="cdd-confirmation" data-cdd-confirmation>
+		<h2>Thank you for applying to the CDD-Ghana Fellows Program.</h2>
+		<p>Your application has been received. If shortlisted, CDD-Ghana will contact you using the details provided.</p>
+	</div>
+</div>
+
+<script>
+(function () {
+	function initCddForm(form) {
+		if (form.dataset.cddInitialized === 'true') return;
+		form.dataset.cddInitialized = 'true';
+		var pages = Array.prototype.slice.call(form.querySelectorAll('[data-cdd-section], [data-cdd-summary]'));
+		var currentPage = 0;
+		var summary = form.querySelector('[data-cdd-summary-list]');
+		var requiredByPage = {
+			'1': ['full-name', 'email-address', 'phone-number', 'country-of-residence', 'city', 'institution-organisation', 'current-position'],
+			'2': ['professional-description', 'professional-description-other', 'current-base', 'policy-areas', 'policy-areas-other', 'expertise-specialty'],
+			'3': ['fellowship-interest', 'expertise-alignment', 'contribution'],
+			'4': ['curriculum-vitae']
+		};
+		var fieldNames = {
+			'Personal Information': ['full-name', 'email-address', 'phone-number', 'country-of-residence', 'city', 'institution-organisation', 'current-position'],
+			'Professional Profile': ['professional-description', 'professional-description-other', 'current-base', 'policy-areas', 'policy-areas-other', 'expertise-specialty'],
+			'Collaboration': ['fellowship-interest', 'expertise-alignment', 'contribution'],
+			'Supporting Documents': ['curriculum-vitae']
+		};
+
+		function getFields(name) {
+			return Array.prototype.slice.call(form.querySelectorAll('[name="' + name + '"], [name="' + name + '[]"]'));
+		}
+
+		function valueFor(name) {
+			var fields = getFields(name);
+			var checked = fields.filter(function (field) { return field.checked; });
+			if (checked.length) return checked.map(function (field) { return field.value; }).join(', ');
+			if (fields[0] && fields[0].type === 'file') return fields[0].files.length ? fields[0].files[0].name : 'Not provided';
+			return fields[0] && fields[0].value ? fields[0].value : 'Not provided';
+		}
+
+		function labelFor(name) {
+			var field = getFields(name)[0];
+			if (!field) return name;
+			var label = form.querySelector('label[for="' + field.id + '"]');
+			return label ? label.textContent.trim() : name.replace(/-/g, ' ');
+		}
+
+		function clearErrors(page) {
+			page.querySelectorAll('.cdd-error').forEach(function (error) { error.remove(); });
+			page.querySelectorAll('.cdd-invalid').forEach(function (field) {
+				field.classList.remove('cdd-invalid');
+				field.removeAttribute('aria-invalid');
+			});
+		}
+
+		function updateOtherFields() {
+			var conditionalFields = [
+				{ name: 'professional-description', otherValue: 'Other', target: 'professional-description-other' },
+				{ name: 'policy-areas', otherValue: 'Other', target: 'policy-areas-other' }
+			];
+
+			conditionalFields.forEach(function (item) {
+				var choices = getFields(item.name);
+				var targetField = form.querySelector('[data-cdd-other-field="' + item.target + '"]');
+				if (!targetField) return;
+				var isOtherSelected = choices.some(function (choice) {
+					return choice.checked && choice.value === item.otherValue;
+				});
+				targetField.classList.toggle('is-visible', isOtherSelected);
+				targetField.querySelector('.cdd-other-required').hidden = !isOtherSelected;
+				if (!isOtherSelected) {
+					var input = getFields(item.target)[0];
+					if (input) {
+						input.value = '';
+						input.classList.remove('cdd-invalid');
+						input.removeAttribute('aria-invalid');
+					}
+					targetField.querySelectorAll('.cdd-error').forEach(function (error) { error.remove(); });
+				}
+			});
+		}
+
+		function validatePage(page) {
+			var pageNumber = page.getAttribute('data-cdd-section');
+			var names = requiredByPage[pageNumber] || [];
+			var firstInvalid = null;
+			clearErrors(page);
+			updateOtherFields();
+
+			names.forEach(function (name) {
+				var fields = getFields(name);
+				var field = fields[0];
+				if (!field) return;
+				var conditionalContainer = field.closest('[data-cdd-other-field]');
+				if (conditionalContainer && !conditionalContainer.classList.contains('is-visible')) return;
+				var isFile = field.type === 'file';
+				var isChoice = field.type === 'radio' || field.type === 'checkbox';
+				var hasValue = isFile ? field.files.length > 0 : isChoice ? fields.some(function (item) { return item.checked; }) : field.value.trim() !== '';
+				if (hasValue) return;
+
+				var fieldContainer = field.closest('.cdd-field') || field.parentElement;
+				var control = isChoice ? fieldContainer.querySelector('.cdd-choice-list') : field;
+				control.classList.add('cdd-invalid');
+				control.setAttribute('aria-invalid', 'true');
+				var error = document.createElement('p');
+				error.className = 'cdd-error';
+				error.textContent = 'This field is required.';
+				fieldContainer.appendChild(error);
+				if (!firstInvalid) firstInvalid = isChoice ? fields[0] : field;
+			});
+
+			if (firstInvalid) {
+				firstInvalid.focus();
+				return false;
+			}
+			return true;
+		}
+
+		function buildSummary() {
+			summary.innerHTML = '';
+			Object.keys(fieldNames).forEach(function (sectionTitle, sectionIndex) {
+				var row = document.createElement('div');
+				row.className = 'cdd-summary-row';
+				var content = document.createElement('div');
+				var title = document.createElement('strong');
+				title.textContent = sectionTitle;
+				content.appendChild(title);
+				fieldNames[sectionTitle].forEach(function (name) {
+					var value = document.createElement('div');
+					value.innerHTML = '<span class="cdd-summary-label">' + labelFor(name) + '</span><span class="cdd-summary-value"></span>';
+					value.querySelector('.cdd-summary-value').textContent = valueFor(name);
+					content.appendChild(value);
+				});
+				var edit = document.createElement('button');
+				edit.type = 'button';
+				edit.className = 'cdd-button cdd-button--edit';
+				edit.textContent = 'Edit';
+				edit.addEventListener('click', function () { showPage(sectionIndex); });
+				row.appendChild(content);
+				row.appendChild(edit);
+				summary.appendChild(row);
+			});
+		}
+
+		function showPage(index) {
+			currentPage = Math.max(0, Math.min(index, pages.length - 1));
+			pages.forEach(function (page, pageIndex) {
+				page.classList.toggle('is-active', pageIndex === currentPage);
+			});
+			if (pages[currentPage] === form.querySelector('[data-cdd-summary]')) buildSummary();
+			form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+
+		form.addEventListener('click', function (event) {
+			var nextButton = event.target.closest('[data-cdd-next]');
+			var backButton = event.target.closest('[data-cdd-back]');
+			if (nextButton) {
+				event.preventDefault();
+				var current = pages[currentPage];
+				if (current.matches('[data-cdd-section]') && !validatePage(current)) return;
+				showPage(currentPage + 1);
+			}
+			if (backButton) {
+				event.preventDefault();
+				showPage(currentPage - 1);
+			}
+		});
+
+		form.addEventListener('change', function (event) {
+			if (event.target.type === 'radio' || event.target.type === 'checkbox') updateOtherFields();
+		});
+
+		form.addEventListener('input', function (event) {
+			if (event.target.classList.contains('cdd-invalid') && event.target.value.trim() !== '') {
+				event.target.classList.remove('cdd-invalid');
+				event.target.removeAttribute('aria-invalid');
+				var error = event.target.closest('.cdd-field').querySelector('.cdd-error');
+				if (error) error.remove();
+			}
+		});
+
+		document.addEventListener('wpcf7mailsent', function (event) {
+			if (form.contains(event.target)) {
+				pages.forEach(function (page) { page.classList.remove('is-active'); });
+				form.querySelector('[data-cdd-confirmation]').classList.add('is-visible');
+			}
+		});
+
+		updateOtherFields();
+	}
+
+	function startCddForms() {
+		document.querySelectorAll('[data-cdd-form]').forEach(initCddForm);
+	}
+
+	if (document.readyState === 'loading') {
+		document.addEventListener('DOMContentLoaded', startCddForms);
+	} else {
+		startCddForms();
+	}
+})();
+</script>

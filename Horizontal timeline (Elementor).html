@@ -1,21 +1,29 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   /* Elementor Timeline Widget Styles - Scoped to prevent conflicts */
   .elementor-timeline-widget {
     all: initial;
     display: block;
     box-sizing: border-box;
+    font-family: "Manrope", sans-serif;
   }
 
   .elementor-timeline-widget * {
     box-sizing: border-box;
   }
 
+  .elementor-timeline-widget button {
+    font-family: inherit;
+  }
+
   .elementor-timeline-widget .timeline-wrap {
     position: relative;
     max-width: 1400px;
     margin: 0 auto;
-    padding: 60px 60px 80px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    padding: 24px 26px 48px;
+    font-family: "Manrope", sans-serif;
     color: #1E1E1E;
   }
 
@@ -36,18 +44,18 @@
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    width: max-content;
-    min-width: 220px;
+    width: 260px;
   }
 
   .elementor-timeline-widget .year-label {
-    font-size: 26px;
-    font-weight: 800;
-    color: #173F70;
-    height: 34px;
-    line-height: 34px;
-    white-space: nowrap;
-    overflow: visible;
+    font-size: 32px;
+    font-weight: 700;
+    color: #002A50;
+    display: flex;
+    align-items: flex-end;
+    height: 72px;
+    line-height: 1.1;
+    white-space: normal;
     margin: 0;
   }
 
@@ -75,8 +83,8 @@
   .elementor-timeline-widget .dot {
     position: relative;
     z-index: 1;
-    width: 14px;
-    height: 14px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     background: #F6BD24;
   }
@@ -84,40 +92,28 @@
   .elementor-timeline-widget .entries {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 36px;
     width: 100%;
-    min-width: 220px;
-    max-width: 300px;
   }
 
   .elementor-timeline-widget .entry-card {
     display: flex;
     flex-direction: column;
-    border: 1px solid #e0e0e0;
-    padding: 16px;
-    background: #f9f9f9;
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-
-  .elementor-timeline-widget .entry-card:hover {
-    background: #f0f0f0;
-    border-color: #d0d0d0;
+    border: 0;
+    padding: 0;
+    background: transparent;
   }
 
   .elementor-timeline-widget .entry-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
+    display: block;
   }
 
   .elementor-timeline-widget .entry-title {
-    font-size: 17px;
+    font-size: 20px;
     font-weight: 700;
     text-transform: none;
-    color: #173F70;
-    line-height: 1.3;
+    color: #145DA0;
+    line-height: 1.2;
     margin: 0;
     flex: 1;
     cursor: pointer;
@@ -125,7 +121,7 @@
   }
 
   .elementor-timeline-widget .entry-title:hover {
-    color: #F6BD24;
+    color: #145DA0;
   }
 
   .elementor-timeline-widget .expand-toggle {
@@ -155,16 +151,14 @@
   } */
 
   .elementor-timeline-widget .entry-content {
-    display: none;
+    display: block;
   }
 
   .elementor-timeline-widget .entry-excerpt {
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.25;
     color: #333333;
-    margin: 12px 0 0 0;
-    padding-top: 12px;
-    border-top: 1px solid #e0e0e0;
+    margin: 12px 0 0;
   }
 
   .elementor-timeline-widget .read-more-inline {
@@ -172,33 +166,34 @@
     background: none;
     border: none;
     padding: 0;
-    margin-left: 4px;
-    font-size: 14px;
+    margin-left: 0;
+    font-size: 15px;
     font-weight: 700;
-    color: #F6BD24;
+    color: #145DA0;
     cursor: pointer;
-    text-decoration: underline;
+    text-decoration: none;
     white-space: nowrap;
   }
 
   .elementor-timeline-widget .read-more-inline:hover {
-    color: #d69f0e;
+    color: #002A50;
   }
 
   .elementor-timeline-widget .nav-btn {
     position: absolute;
-    top: 82px;
+    top: 95px;
     width: 44px;
     height: 44px;
     border-radius: 50%;
     background: #cfe3fb;
     border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     cursor: pointer;
     z-index: 2;
     transition: background 0.2s ease;
+    padding: 0;
+    line-height: 0;
   }
 
   .elementor-timeline-widget .nav-btn:hover {
@@ -213,8 +208,10 @@
   .elementor-timeline-widget .nav-btn.next { right: 8px; }
 
   .elementor-timeline-widget .nav-btn svg {
+    display: block;
     width: 18px;
     height: 18px;
+    flex: none;
     stroke: #173F70;
     stroke-width: 2.5;
     fill: none;
@@ -390,14 +387,10 @@
     }
   ];
 
-  const EXCERPT_LENGTH = 130;
+  const EXCERPT_WORD_LIMIT = 20;
 
-  function truncate(text, length) {
-    if (text.length <= length) return { short: text, isTruncated: false };
-    let cut = text.slice(0, length);
-    const lastSpace = cut.lastIndexOf(' ');
-    if (lastSpace > 0) cut = cut.slice(0, lastSpace);
-    return { short: cut, isTruncated: true };
+  function truncate(text, wordLimit) {
+    return text.trim().split(/\s+/).slice(0, wordLimit).join(' ');
   }
 
   // Get elements from within the widget container
@@ -449,14 +442,7 @@
       title.className = 'entry-title';
       title.textContent = entry.title;
 
-      const toggleBtn = document.createElement('button');
-      toggleBtn.className = 'expand-toggle';
-      toggleBtn.innerHTML = '→';
-      toggleBtn.type = 'button';
-      toggleBtn.setAttribute('aria-label', 'View details');
-
       header.appendChild(title);
-      header.appendChild(toggleBtn);
       card.appendChild(header);
 
       const content = document.createElement('div');
@@ -465,12 +451,12 @@
       const excerpt = document.createElement('p');
       excerpt.className = 'entry-excerpt';
 
-      const { short, isTruncated } = truncate(entry.full, EXCERPT_LENGTH);
-      excerpt.appendChild(document.createTextNode(isTruncated ? short + '…' : short));
+      const short = truncate(entry.full, EXCERPT_WORD_LIMIT);
+      excerpt.appendChild(document.createTextNode(short + '...'));
 
       const readMore = document.createElement('button');
       readMore.className = 'read-more-inline';
-      readMore.textContent = 'Read more';
+      readMore.textContent = 'read more';
       readMore.addEventListener('click', (e) => {
         e.stopPropagation();
         openModal(entry.title, entry.full);
@@ -483,11 +469,6 @@
       const openEntryModal = () => {
         openModal(entry.title, entry.full);
       };
-
-      toggleBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openEntryModal();
-      });
 
       title.addEventListener('click', (e) => {
         e.stopPropagation();
